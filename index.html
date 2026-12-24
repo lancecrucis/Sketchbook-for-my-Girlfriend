@@ -3,29 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sketchbook — Singapore</title>
-<meta name="description" content="An interactive paper sketchbook of Singapore — drag the pages, lean the book, and explore the plates with a movable magnifying glass.">
+<title>Sketchbook</title>
+<meta name="description" content="An interactive paper sketchbook — drag the pages and use the movable magnifying glass.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='6' width='24' height='20' rx='2' fill='%23ece7dc' stroke='%232b2721' stroke-width='1.6'/%3E%3Cpath d='M16 6v20' stroke='%232b2721' stroke-width='1.2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<div class="wash" aria-hidden="true"></div>
+<body class="show-background">
+<button class="background-toggle" id="backgroundToggle" type="button" aria-pressed="true">Background: On</button>
+<button class="magnifier-toggle" id="loupeBtn" type="button" aria-pressed="true">Magnifying glass: On</button>
 <main class="page home">
 
-  <header class="top">
-    <a class="name" href="#sketchbook">Singapore</a>
-    <nav>
-      <a href="#plates">Plates</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
 
   <section id="sketchbook" class="hero">
     <img class="botany l" src="assets/chrome/botany-left.png" alt="" aria-hidden="true">
     <img class="botany r" src="assets/chrome/botany-right.png" alt="" aria-hidden="true">
-
-    <p class="hero-kicker">A city looked at slowly · ink &amp; a little colour</p>
 
     <div class="sb-wrap" id="sbWrap">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -41,6 +32,7 @@
             <div class="sb-cast ambient" aria-hidden="true"></div>
             <div class="sb-cast contact" aria-hidden="true"></div>
             <div class="sb-cast hair" aria-hidden="true"></div>
+            <div class="sb-binding" aria-hidden="true"><div class="sb-board left"></div><div class="sb-board right"></div><div class="sb-binding-spine"></div></div>
             <div class="sb-book" id="sbBook"></div>
           </div>
           <div class="zoomwrap" id="zoomWrap" aria-hidden="true"><div class="zoominner" id="zoomInner"></div></div>
@@ -51,43 +43,19 @@
         </button>
       </div>
       <div class="sb-captions" id="sbCaptions"></div>
-      <div class="sb-tools" role="group" aria-label="view controls">
+      <div class="sb-tools" hidden role="group" aria-label="view controls">
         <button class="tool" id="zOut" aria-label="zoom out"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8 17.4 17.4M6.2 8.6h4.8"/></svg></button>
         <span class="zoom-read" id="zRead">100%</span>
         <button class="tool" id="zIn" aria-label="zoom in"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8 17.4 17.4M6.2 8.6h4.8M8.6 6.2v4.8"/></svg></button>
-        <span class="tool-sep" aria-hidden="true"></span>
-        <button class="tool" id="loupeBtn" aria-label="magnifier" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.8" cy="8.8" r="5.8"/><path d="M13 13l4.4 4.4"/><path d="M6.4 7.2a3.2 3.2 0 0 1 2.4-1.4" opacity=".55"/></svg></button>
       </div>
-      <p class="sb-hint" id="sbHint">Drag the page to turn · Drag the glass across it</p>
+      <p class="sb-hint" hidden id="sbHint">Drag the page to turn · Drag the glass across it</p>
     </div>
 
     <button class="hero-down" id="heroDown" aria-label="scroll to about">
-      <svg viewBox="0 0 44 22" width="34" height="17" fill="none" aria-hidden="true">
-        <polyline points="3,3 22,11 41,3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline points="3,11 22,19 41,11" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+      
     </button>
   </section>
 
-  <div class="rule" aria-hidden="true"></div>
-
-  <section id="about" class="about">
-    <div>
-      <p class="section-label">About</p>
-      <p class="bio">This sketchbook is a record of Singapore looked at slowly: shophouse shutters in Katong, hawker tents under Lau Pa Sat's iron lace, the bay at dusk when the Supertrees come on. Every plate was drawn by hand in ink with a little colour washed over it, then bound here as a book you can hold — drag a page and it lifts and turns like paper, lean close and the glass will show you the linework up close.</p>
-    </div>
-    <img class="bloom" src="assets/chrome/bloom.png" alt="" aria-hidden="true">
-  </section>
-
-  <div class="rule short" aria-hidden="true"></div>
-
-  <section id="plates" class="plates">
-    <p class="section-label">Plates</p>
-    <ol class="plate-list" id="plateList"></ol>
-  </section>
-
-  <div class="rule short" aria-hidden="true"></div>
-  <p class="foot" id="contact">Singapore · Sketchbook · Plate set drawn in ink &amp; wash</p>
 </main>
 
 <script src="js/sketchbook.js" defer></script>

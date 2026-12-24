@@ -2,10 +2,26 @@
 
 const DIR = 'assets/plates/';
 const PAGES = [
-  { file: 'bookshop.jpg',  title: 'The Bookshop',   place: 'Plate 01' },
-  { file: 'waterfall.jpg', title: 'The Waterfall',  place: 'Plate 02' },
-  { file: 'stonewall.jpg', title: 'The Stone Wall', place: 'Plate 03' },
-  { file: 'dogwalk.jpg',   title: 'The Dog Walk',   place: 'Plate 04' }
+  { file: 'adventure-cover.png', title: '', place: '', cover: true },
+  { file: '2025-title.svg', title: '', place: '2025', year: 2025 },
+  { file: 'first-meeting-2025.svg', title: 'First Meeting', place: '2025', year: 2025 },
+  { file: 'tinatangi-cafe-2025-1.svg', title: 'Tinatangi Café', place: 'December 8, 2025', year: 2025 },
+  { file: 'tinatangi-cafe-2025-2.svg', title: 'Tinatangi Café', place: 'December 8, 2025', year: 2025 },
+  { file: '2026-title.svg', title: '', place: '2026', year: 2026 },
+  { file: 'intramuros-2026.svg', title: 'Intramuros', place: 'Jan. 3, 2026', year: 2026 },
+  { file: 'vermosa-2026-1.svg', title: 'Vermosa', place: 'Jan. 24, 2026', year: 2026 },
+  { file: 'vermosa-2026-2.svg', title: 'Vermosa', place: 'Jan. 24, 2026', year: 2026 },
+  { file: 'vermosa-2026-3.svg', title: 'Vermosa', place: 'Jan. 24, 2026', year: 2026 },
+  { file: 'via-verde-2026.svg', title: 'Via Verde Park', place: 'March 2, 2026', year: 2026 },
+  { file: 'angels-cat-cafe-2026.svg', title: 'Angels Cat Cafe', place: 'March 4, 2026', year: 2026 },
+  { file: 'bookchigo-2026.svg', title: 'Bookchigo', place: 'April 22, 2026', year: 2026 },
+  { file: 'ayongs-adventure-2026-1.svg', title: "Ayong's Adventure Park", place: 'April 24, 2026', year: 2026 },
+  { file: 'ayongs-adventure-2026-2.svg', title: "Ayong's Adventure Park", place: 'April 24, 2026', year: 2026 },
+  { file: 'u-games-2026.svg', title: 'U-Games', place: 'May 19, 2026', year: 2026 },
+  { file: 'peoples-park-2026-1.svg', title: "People's Park", place: 'June 3, 2026', year: 2026 },
+  { file: 'peoples-park-2026-2.svg', title: "People's Park", place: 'June 3, 2026', year: 2026 },
+  { file: 'peoples-park-2026-3.svg', title: "People's Park", place: 'June 3, 2026', year: 2026 },
+  { file: '2027-soon.svg', title: '', place: '2027', year: 2027 }
 ];
 PAGES.forEach(p => p.url = DIR + p.file);
 const M = PAGES.length;
@@ -42,32 +58,26 @@ function halfEl(pos, i) {
 
 function buildCurl(dir, from, to) {
   strips = [];
-  const c = el('div', 'curl ' + dir);
+  const c = el('div', 'curl next single');
   c.style.setProperty('--n', N);
-  c.style.setProperty('--span', SPAN);
+  c.style.setProperty('--span', 1);
   let host = c;
+  const page = dir === 'next' ? from : to;
   for (let i = 0; i < N; i++) {
-    const s = el('div', 'strip');
-    const gut = 'calc(var(--bw) * 0.5)';
-    const sw = 'calc(var(--bw) * ' + SPAN + ' / ' + N + ')';
-    const A = 'calc(-1 * (' + gut + ' + ' + i + ' * ' + sw + '))';
-    const B = 'calc(' + (i + 1) + ' * ' + sw + ' - ' + gut + ')';
-    const f = el('div', 'face front'), b = el('div', 'face back');
-    f.style.backgroundImage = 'url(' + PAGES[from].url + ')';
-    f.style.backgroundPositionX = dir === 'next' ? A : B;
-    b.style.backgroundImage = 'url(' + PAGES[to].url + ')';
-    b.style.backgroundPositionX = dir === 'next' ? B : A;
-    f.appendChild(el('div', 'sh')); f.appendChild(el('div', 'gl'));
-    b.appendChild(el('div', 'sh')); b.appendChild(el('div', 'gl'));
-    s.appendChild(f); s.appendChild(b);
-    if (i === N - 1) s.classList.add('edge');
-    host.appendChild(s); host = s;
-    strips.push(s);
+    const strip = el('div', 'strip');
+    const front = el('div', 'face front'), back = el('div', 'face back');
+    front.style.backgroundImage = 'url(' + PAGES[page].url + ')';
+    front.style.backgroundPositionX = 'calc(var(--bw) * ' + (-i / N) + ')';
+    front.appendChild(el('div', 'sh')); front.appendChild(el('div', 'gl'));
+    strip.appendChild(front); strip.appendChild(back);
+    host.appendChild(strip); host = strip; strips.push(strip);
   }
   return c;
 }
 
 function applyTurn(t) {
+  const captionProgress = t;
+  if (turn.dir === 'prev') t = 1 - t;
   const th = Math.PI * t;
   const beta = BETA * Math.sin(Math.PI * t);
   const D = 180 / Math.PI;
@@ -75,7 +85,7 @@ function applyTurn(t) {
   sb3d.style.setProperty('--tt', (tt * D).toFixed(2) + 'deg');
   sb3d.style.setProperty('--td', (td * D).toFixed(3) + 'deg');
   sb3d.style.setProperty('--shade', Math.sin(Math.PI * t).toFixed(3));
-  fadeCaption(t);
+  fadeCaption(captionProgress);
   for (let i = 0; i < strips.length; i++) {
     const l1 = Math.abs(Math.cos(tt - i * td));
     const l2 = Math.abs(Math.cos(tt - (i + 1) * td));
@@ -88,6 +98,11 @@ function applyTurn(t) {
 
 function paint() {
   book.textContent = '';
+  const tilt = document.getElementById('sbTilt');
+  tilt.classList.toggle('book-open', !!turn || idx !== 0);
+  const pageIndex = turn ? turn.to : idx;
+  tilt.style.setProperty('--left-stack', (2 + 3 * pageIndex / (M - 1)) + 'px');
+  tilt.style.setProperty('--right-stack', (5 - 3 * pageIndex / (M - 1)) + 'px');
   if (!turn) {
     const f = el('div', 'sb-full');
     const im = new Image();
@@ -96,9 +111,12 @@ function paint() {
     f.appendChild(im); book.appendChild(f);
     sb3d.style.setProperty('--shade', '0');
   } else {
-    const next = turn.dir === 'next';
-    book.appendChild(halfEl('left', next ? turn.from : turn.to));
-    book.appendChild(halfEl('right', next ? turn.to : turn.from));
+    const beneath = el('div', 'sb-full');
+    const image = new Image();
+    const underneath = turn.dir === 'next' ? turn.to : turn.from;
+    image.src = PAGES[underneath].url; image.alt = PAGES[underneath].title;
+    image.draggable = false;
+    beneath.appendChild(image); book.appendChild(beneath);
     book.appendChild(buildCurl(turn.dir, turn.from, turn.to));
     applyTurn(turn.t);
   }
@@ -302,16 +320,13 @@ addEventListener('keydown', e => {
   e.preventDefault(); hideHint();
   step(e.key === 'ArrowRight' ? 'next' : 'prev');
 });
-document.getElementById('heroDown').onclick = () => {
-  document.getElementById('about').scrollIntoView({ behavior: 'smooth', block: 'start' });
-};
 
 const loupe = document.getElementById('loupe');
 const zRead = document.getElementById('zRead');
 const loupeBtn = document.getElementById('loupeBtn');
 const zInBtn = document.getElementById('zIn'), zOutBtn = document.getElementById('zOut');
 const MAG = 2.3;
-let loupeOn = true, lx = null, ly = null, lgrab = null, lTarget = null;
+let loupeOn = !matchMedia('(pointer:coarse)').matches, lx = null, ly = null, lgrab = null, lTarget = null;
 
 function loupeSize() { return Math.round(Math.max(165, Math.min(262, book.clientWidth * 0.235))); }
 function bookBox() {
@@ -396,12 +411,23 @@ loupe.addEventListener('pointermove', e => {
 function dropLoupe() { lgrab = null; loupe.classList.remove('held'); }
 loupe.addEventListener('pointerup', dropLoupe);
 loupe.addEventListener('pointercancel', dropLoupe);
-loupeBtn.onclick = () => {
-  loupeOn = !loupeOn;
+function setLoupe(enabled) {
+  loupeOn = enabled;
   loupeBtn.setAttribute('aria-pressed', String(loupeOn));
+  loupeBtn.textContent = 'Magnifying glass: ' + (loupeOn ? 'On' : 'Off');
   loupe.classList.toggle('on', loupeOn);
   if (loupeOn && lx === null) restLoupe();
-};
+  else placeLoupe();
+}
+try {
+  const savedLoupe = localStorage.getItem('adventure-magnifier');
+  if (savedLoupe !== null) loupeOn = savedLoupe === 'on';
+} catch (_) {}
+setLoupe(loupeOn);
+loupeBtn.addEventListener('click', () => {
+  setLoupe(!loupeOn);
+  try { localStorage.setItem('adventure-magnifier', loupeOn ? 'on' : 'off'); } catch (_) {}
+});
 addEventListener('resize', () => { lx = null; restLoupe(); });
 
 function syncZoom() {
@@ -412,21 +438,8 @@ function syncZoom() {
 zInBtn.onclick = () => { setView(view.trx, view.try_, view.tz * 1.16); hideHint(); };
 zOutBtn.onclick = () => { setView(view.trx, view.try_, view.tz / 1.16); hideHint(); };
 
-const plateList = document.getElementById('plateList');
-PAGES.forEach((p, i) => {
-  const li = el('li');
-  const b = el('button', 'plate');
-  b.innerHTML = '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>'
-    + '<span class="t"></span><span class="p"></span>';
-  b.querySelector('.t').textContent = p.title;
-  b.querySelector('.p').textContent = p.place;
-  b.onclick = () => { goTo(i); document.getElementById('sketchbook').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-  li.appendChild(b); plateList.appendChild(li);
-});
-function marks() {
-  const cur = turn ? turn.to : idx;
-  plateList.querySelectorAll('.plate').forEach((b, i) => b.setAttribute('aria-current', i === cur ? 'true' : 'false'));
-}
+function marks() {}
+
 
 let riffle = null, riffleAt = 0, introOn = false;
 function endIntro() {
@@ -444,6 +457,7 @@ function riffleStep() {
   });
 }
 function startIntro() {
+  if (idx === 0) return; // Keep the front cover closed until opened by the reader.
   const coarse = matchMedia('(max-width: 640px), (pointer: coarse)').matches;
   if (coarse || REDUCED) { idx = 0; paint(); return; }
   const steps = Math.ceil((M + LAND) / M) * M;
@@ -467,3 +481,16 @@ function startIntro() {
   document.body.dataset.ready = '1';
   setTimeout(startIntro, 220);
 })();
+
+const backgroundToggle = document.getElementById('backgroundToggle');
+function setBackground(enabled) {
+  document.body.classList.toggle('show-background', enabled);
+  backgroundToggle.setAttribute('aria-pressed', String(enabled));
+  backgroundToggle.textContent = 'Background: ' + (enabled ? 'On' : 'Off');
+}
+try { setBackground(localStorage.getItem('adventure-background') !== 'off'); } catch (_) {}
+backgroundToggle.addEventListener('click', () => {
+  const enabled = !document.body.classList.contains('show-background');
+  setBackground(enabled);
+  try { localStorage.setItem('adventure-background', enabled ? 'on' : 'off'); } catch (_) {}
+});

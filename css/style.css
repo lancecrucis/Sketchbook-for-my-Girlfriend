@@ -1,3 +1,7 @@
+
+@font-face{font-family:'La Belle Aurore';src:url('../assets/fonts/LaBelleAurore.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'CDX Seven Cent Pen';src:url('../assets/fonts/CDXSevenCentPen.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'Caveat';src:url('../assets/fonts/Caveat.ttf') format('truetype');font-weight:400 700;font-display:swap}
 @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:block;
   src:url(../assets/fonts/instrument-serif.woff2) format('woff2')}
 @font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:block;
@@ -27,17 +31,6 @@ body{
 a{color:inherit;text-decoration:none}
 button{font:inherit}
 ::selection{background:rgba(43,39,33,.85);color:var(--paper)}
-
-/* the painted ground the whole page sits on */
-.wash{
-  position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:url(../assets/chrome/bg-wash.jpg) center top / cover no-repeat;
-  opacity:.85;
-}
-.wash:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(236,231,220,.25) 0%,rgba(236,231,220,.72) 58%,var(--paper) 88%);
-}
 
 /* ---------------- top bar ---------------- */
 .top{
@@ -101,7 +94,7 @@ button{font:inherit}
 .hero img{-webkit-user-drag:none;user-drag:none}
 .sb-wrap{display:grid;justify-items:center;gap:20px;width:100%;position:relative;z-index:2}
 .sb-stage{
-  display:flex;align-items:center;justify-content:center;width:100%;
+  display:flex;align-items:center;justify-content:center;width:90%;
   position:relative;
   touch-action:pan-y;
 }
@@ -115,7 +108,7 @@ button{font:inherit}
 /* The box is the book's own untransformed frame: the loupe lives here, on
    the desk, while only .sb-tilt leans and scales underneath it. */
 .sb-3d{
-  position:relative;flex:1 1;min-width:0;max-width:900px;
+  position:relative;flex:1 1;min-width:0;max-width:810px;
   perspective:1750px;perspective-origin:50% 46%;
 }
 .sb-tilt{
@@ -325,7 +318,8 @@ button{font:inherit}
   font-size:11px;letter-spacing:.1em;color:var(--ink-faint);
   min-width:40px;text-align:center;font-variant-numeric:tabular-nums;
 }
-@media (pointer:coarse){.loupe{display:none}}
+@media (pointer:coarse){.loupe:not(.on){display:none}.loupe .ring{touch-action:none}}
+.loupe:not(.on) .ring{pointer-events:none}
 
 .sb-zone{position:absolute;top:0;bottom:0;border:0;background:transparent;cursor:grab;z-index:60;-webkit-tap-highlight-color:transparent}
 .sb-zone:active{cursor:grabbing}
@@ -396,3 +390,54 @@ button{font:inherit}
 
 .foot{font-size:11.5px;letter-spacing:var(--track-caps);text-transform:uppercase;
   color:var(--ink-faint);text-align:center;padding-bottom:44px}
+
+/* The solid front cover uses the existing turn gesture and spring. */
+.sb-cover-turn{transform-origin:left center;backface-visibility:hidden;z-index:5;transform-style:preserve-3d}
+.sb-cover-turn img{height:100%;object-fit:fill}
+
+/* Permanent boards, binding and stacked paper stay below every turning leaf. */
+.sb-binding{position:absolute;inset:0 -2px -5px;pointer-events:none;transform:translateZ(-3px);opacity:0;transition:opacity .15s}
+.book-open .sb-binding{opacity:1}
+.sb-board{position:absolute;top:0;bottom:0;width:50%;background:transparent;border:0;border-radius:2px;box-shadow:none}
+.sb-board.left{left:0;transform:rotate(-.5deg)}
+.sb-board.right{right:0;transform:rotate(.5deg)}
+.sb-board:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#c5af88 0 1px,#eee0c3 1px 3px);border-radius:2px;box-shadow:0 2px 3px #0006}
+.sb-binding-spine{position:absolute;top:-2px;bottom:-4px;left:calc(50% - 13px);width:26px;border-radius:4px;background:linear-gradient(90deg,#592116,#bc4c29 23%,#7b2c1b 50%,#cf6034 75%,#542217);box-shadow:inset 2px 0 2px #e4916155,0 3px 3px #0008}
+.sb-cover-turn{backface-visibility:visible}
+.sb-cover-turn img{backface-visibility:hidden}
+.sb-cover-turn:after{content:'';position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;background:radial-gradient(ellipse,#796045,#493323);border:8px solid #36241b;box-shadow:inset 0 0 0 2px #a17a43,inset 0 0 40px #23180e99;border-radius:3px}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(#061b3930,#061b3920),url('../assets/chrome/up-background.jpg') center / cover no-repeat;opacity:0;transition:opacity .25s;pointer-events:none}
+body.show-background:before{opacity:1}
+.background-toggle{position:fixed;right:20px;top:22px;z-index:600;border:1px solid #a58a62;border-radius:24px;padding:11px 17px;background:#f3e8d5ed;color:#36271c;box-shadow:0 3px 14px #0002;cursor:pointer;font-size:14px}
+.background-toggle:focus-visible{outline:3px solid #e4ab50;outline-offset:3px}
+.magnifier-toggle{position:fixed;right:20px;top:72px;z-index:600;border:1px solid #a58a62;border-radius:24px;padding:11px 17px;background:#f3e8d5ed;color:#36271c;box-shadow:0 3px 14px #0002;cursor:pointer;font-size:14px}
+.magnifier-toggle:focus-visible{outline:3px solid #e4ab50;outline-offset:3px}
+.show-background .sb-hint,.show-background .sb-caption{color:#fff4df;text-shadow:0 1px 5px #001b46}
+.show-background .sb-arrow{color:#fff4df}
+@media(prefers-reduced-motion:reduce){body:before,.sb-binding{transition:none}}
+
+/* Fixed hardcover assembly; paper curls independently above these boards. */
+.sb-tools[hidden],.sb-hint[hidden]{display:none}
+.sb-binding{inset:-3px -4px -7px;opacity:1;transform:translateZ(-4px);transition:none}
+.sb-board{background:linear-gradient(125deg,#47352a,#2c211a);border:0;border-radius:3px;box-shadow:0 3px 0 #211810,0 5px 7px #0004}
+.sb-board.left,.sb-board.right{transform:none}
+.sb-board:after{inset:3px 3px 4px;background:repeating-linear-gradient(0deg,#d0bc98 0 1px,#eee1c6 1px 2px);box-shadow:0 1px 2px #0005;border-radius:1px}
+.sb-board.left:after{transform:translateY(var(--left-stack,2px))}
+.sb-board.right:after{transform:translateY(var(--right-stack,5px))}
+.sb-binding-spine{left:0;width:16px;top:0;bottom:0;transition:left .3s ease}
+.book-open .sb-binding-spine{left:calc(50% - 8px)}
+.sb-cover-turn:after{border:3px solid #3c2a1f;box-shadow:inset 0 0 20px #23180e66;background:linear-gradient(110deg,#78634b,#5a4734)}
+.sb-cover-turn img{width:100%;height:100%;border-radius:2px}
+@media(prefers-reduced-motion:reduce){.sb-binding-spine{transition:none}}
+
+/* Single-page geometry: each sheet has the same footprint as the cover. */
+.curl.single{left:0;transform-origin:left center}
+.curl.single .face.back{background:#ede1cb}
+.curl.single .face{background-size:var(--bw,0px) 100%}
+.sb-full img{height:100%;object-fit:contain}
+.sb-board.left{display:none}
+.sb-board.right{width:100%}
+.sb-binding-spine,.book-open .sb-binding-spine{left:-3px;width:12px;transition:none}
+
+.sb-caption{font-family:'La Belle Aurore',cursive;color:#fff;text-transform:none;letter-spacing:.02em;font-size:22px}
+.show-background .sb-caption{color:#fff;text-shadow:0 1px 3px #fff8e8}
